@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Justin Turbeville</title>
+  <meta name="description" content="Justin Turbeville's personal website." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(255,255,255,0.08);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.25), transparent 30%),
+        radial-gradient(circle at top right, rgba(34,197,94,0.18), transparent 28%),
+        linear-gradient(180deg, #020617 0%, #0f172a 55%, #111827 100%);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 64px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0 28px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      font-size: 1.05rem;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .navlinks a:hover { color: var(--text); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 44px 0 28px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-main {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.84rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .subtitle {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    .cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      color: #001018;
+      border-color: transparent;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .hero-side {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .mini h2, .section h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .mini p, .section p, .mini li {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .section {
+      margin-top: 26px;
+      padding: 28px;
+    }
+
+    .section p { max-width: 70ch; }
+
+    .pillrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .project {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .project h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .project a {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .footer {
+      padding: 30px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid, .projects { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; }
+      .hero-main { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">Justin Turbeville</div>
+      <nav class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card hero-main">
+          <span class="eyebrow">Personal Website</span>
+          <h1>Justin Turbeville</h1>
+          <p class="subtitle">
+            Welcome to my personal site. I build, learn, and solve problems with a focus on
+            thoughtful work, strong execution, and continuous improvement.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn secondary" href="#projects">See projects</a>
+          </div>
+        </div>
+
+        <aside class="card hero-side">
+          <div class="mini">
+            <h2>Now</h2>
+            <p>Available here as a simple, fast GitHub Pages site at jdturbev.github.io.</p>
+          </div>
+          <div class="mini">
+            <h2>Focus</h2>
+            <p>Professional growth, meaningful projects, and clean, practical solutions.</p>
+          </div>
+          <div class="mini">
+            <h2>Location</h2>
+            <p>College Station, Texas, United States.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="card section">
+        <h2>About</h2>
+        <p>
+          I’m Justin Turbeville. This page is designed to be a clean home base for my work,
+          experience, and contact information.
+        </p>
+        <p>
+          Replace this text with a short professional bio, a current role, or a personal
+          statement that fits the story you want to tell.
+        </p>
+      </section>
+
+      <section id="skills" class="card section">
+        <h2>Skills</h2>
+        <p>Use this section to highlight your core strengths or areas of expertise.</p>
+        <div class="pillrow">
+          <span class="pill">Problem Solving</span>
+          <span class="pill">Project Execution</span>
+          <span class="pill">Communication</span>
+          <span class="pill">Leadership</span>
+          <span class="pill">Web Basics</span>
+          <span class="pill">Continuous Learning</span>
+        </div>
+      </section>
+
+      <section id="projects" class="card section">
+        <h2>Projects</h2>
+        <p>Feature a few projects, portfolio items, or milestones here.</p>
+        <div class="projects">
+          <article class="project">
+            <h3>Project One</h3>
+            <p>Add a short description of something you built, improved, or contributed to.</p>
+            <a href="#">View details</a>
+          </article>
+          <article class="project">
+            <h3>Project Two</h3>
+            <p>Describe the impact, tools used, or what you learned from the project.</p>
+            <a href="#">View details</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="card section">
+        <h2>Contact</h2>
+        <p>
+          Add your email, LinkedIn, GitHub, or other preferred contact links here.
+        </p>
+        <div class="pillrow">
+          <a class="pill" href="mailto:your.email@example.com">Email</a>
+          <a class="pill" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="pill" href="https://github.com/jdturbev" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer">
+      © <span id="year"></span> Justin Turbeville
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
